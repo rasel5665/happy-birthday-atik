@@ -18,7 +18,6 @@
             overflow-x: hidden;
             user-select: none;
         }
-        /* Subtle handmade paper/night grain overlay */
         body::after {
             content: '';
             position: fixed;
@@ -40,19 +39,6 @@
             50% { opacity: 0.88; transform: scale(1.15); }
         }
 
-        .lantern {
-            position: fixed; bottom: -70px; pointer-events: none; z-index: 1;
-            animation: floatLantern var(--ldur, 18s) linear forwards;
-            filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.35));
-        }
-        @keyframes floatLantern {
-            0% { transform: translateY(0) translateX(0) scale(0.85); opacity: 0; }
-            12% { opacity: 0.82; }
-            50% { transform: translateY(-55vh) translateX(12px) scale(0.92); }
-            88% { opacity: 0.72; }
-            100% { transform: translateY(-118vh) translateX(-10px) scale(0.75); opacity: 0; }
-        }
-
         .instruction-pill {
             background: rgba(17, 24, 39, 0.92);
             backdrop-filter: blur(10px);
@@ -60,12 +46,8 @@
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         }
 
-        .single-candle {
-            cursor: default;
-        }
-        .single-candle.blow-target {
-            cursor: pointer;
-        }
+        .single-candle { cursor: default; }
+        .single-candle.blow-target { cursor: pointer; }
 
         .candle-flame {
             opacity: 0;
@@ -79,10 +61,6 @@
             opacity: 1;
             transform: scale(1);
             animation: flameDance 0.14s infinite alternate ease-in-out;
-        }
-        .candle-flame.wind-tilt {
-            animation: none;
-            transform: skewX(30deg) scaleY(0.72);
         }
         .candle-flame.blown-out {
             opacity: 0 !important;
@@ -121,30 +99,19 @@
             will-change: transform;
         }
 
-        @keyframes swipeHand {
-            0% { transform: translate(-45px, -18px) rotate(-12deg); opacity: 0; }
-            25% { opacity: 0.95; }
-            75% { opacity: 0.95; }
-            100% { transform: translate(45px, 18px) rotate(12deg); opacity: 0; }
-        }
-        .swipe-hand-anim { animation: swipeHand 1.9s ease-in-out infinite; }
-
-        /* Envelope & Wax Seal */
-        .envelope-wrapper { perspective: 1000px; }
         .envelope-body {
             position: relative; width: 300px; height: 192px;
             background: linear-gradient(145deg, #efe2ce 0%, #dfc8a7 100%);
             border-radius: 10px; box-shadow: 0 22px 46px rgba(0, 0, 0, 0.65);
             cursor: pointer; transition: transform 0.3s ease;
         }
-        .envelope-body:hover { transform: scale(1.02); }
         .envelope-flap {
             position: absolute; top: 0; left: 0; width: 100%; height: 108px;
             background: linear-gradient(180deg, #d5b994 0%, #e5cfa9 100%);
             clip-path: polygon(0 0, 50% 92%, 100% 0);
             transform-origin: top center;
             transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
-            z-index: 4; border-top-left-radius: 10px; border-top-right-radius: 10px;
+            z-index: 4;
         }
         .envelope-opened .envelope-flap { transform: rotateX(180deg); z-index: 1; }
         .envelope-pocket {
@@ -157,15 +124,12 @@
             position: absolute; top: 76px; left: 50%; transform: translate(-50%, -50%);
             width: 64px; height: 64px; border-radius: 50%;
             background: radial-gradient(circle at 35% 35%, #b91c1c 0%, #7f1d1d 88%);
-            border: 2px solid #fca5a5;
-            box-shadow: 0 6px 14px rgba(80, 15, 15, 0.65), inset 0 2px 5px rgba(255,255,255,0.25);
-            z-index: 5; display: flex; align-items: center; justify-content: center;
+            border: 2px solid #fca5a5; z-index: 5; display: flex; align-items: center; justify-content: center;
             color: #fef3c7; font-family: 'Tiro Bangla', serif; font-weight: 700; font-size: 1.05rem;
             transition: opacity 0.4s ease, transform 0.4s ease;
         }
         .envelope-opened .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(1.35); pointer-events: none; }
 
-        /* Ruled Paper Letter */
         .letter-sheet {
             background-color: #fbf7ef;
             background-image: linear-gradient(rgba(168, 142, 112, 0.16) 1px, transparent 1px);
@@ -178,1582 +142,222 @@
             content: ''; position: absolute; top: 0; bottom: 0; left: 26px; width: 1px;
             background: rgba(217, 119, 119, 0.24); pointer-events: none;
         }
-
-        /* Fountain Pen Nib Animation (in-place, no jumping) */
         .writing-pen {
-            display: inline-flex;
-            align-items: flex-end;
-            width: 30px;
-            height: 30px;
-            margin-left: 2px;
-            vertical-align: text-bottom;
-            transform-origin: 4px 28px;
-            animation: penScribble 0.16s infinite alternate ease-in-out;
-            filter: drop-shadow(1px 3px 3px rgba(0, 0, 0, 0.28));
-            pointer-events: none;
-            position: relative;
-            z-index: 10;
+            display: inline-flex; align-items: flex-end; width: 26px; height: 26px; margin-left: 2px;
+            animation: penScribble 0.16s infinite alternate ease-in-out; pointer-events: none;
         }
-        .writing-pen.settled {
-            animation: none;
-            opacity: 0;
-            width: 0;
-            margin-left: 0;
-            overflow: hidden;
-            transition: opacity 0.35s ease, width 0.35s ease, margin-left 0.35s ease;
-        }
+        .writing-pen.settled { opacity: 0; width: 0; margin-left: 0; overflow: hidden; animation: none; }
         @keyframes penScribble {
             0% { transform: translate(-1px, -2px) rotate(-8deg); }
-            50% { transform: translate(0px, -4px) rotate(-2deg); }
             100% { transform: translate(2px, -2px) rotate(5deg); }
-        }
-        @keyframes inkFadeIn {
-            0% { opacity: 0.15; }
-            100% { opacity: 1; }
-        }
-        .ink-char {
-            display: inline;
-            animation: inkFadeIn 0.14s ease-out forwards;
         }
     </style>
 </head>
 <body class="relative flex flex-col items-center justify-between min-h-[100dvh] px-4 py-4">
-
     <div id="stars-layer" class="fixed inset-0 pointer-events-none z-0"></div>
-    <div id="lanterns-layer" class="fixed inset-0 pointer-events-none z-0"></div>
     <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-40"></canvas>
 
-    <!-- Header -->
     <header class="w-full max-w-xl flex items-center justify-between z-30">
-        <button id="btn-music" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-amber-200/20 text-xs sm:text-sm text-amber-200 shadow-md transition active:scale-95">
+        <button id="btn-music" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/85 border border-amber-200/20 text-xs sm:text-sm text-amber-200">
             <span id="music-icon">🔇</span>
             <span id="music-text">মিউজিক চালু</span>
         </button>
-
-        <button id="btn-open-customize" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/85 hover:bg-slate-800 border border-amber-200/20 text-xs sm:text-sm text-amber-100/90 shadow-md transition active:scale-95">
+        <button id="btn-open-customize" type="button" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-900/85 border border-amber-200/20 text-xs sm:text-sm text-amber-100/90">
             <span>⚙️</span>
             <span>চিঠি সাজাও</span>
         </button>
     </header>
 
-    <!-- Main Container -->
     <main class="w-full max-w-xl flex-1 flex flex-col items-center justify-center my-3 z-20">
-
-        <!-- START SCREEN (#startScreen): Single clean heading & ONE primary button -->
         <section id="startScreen" class="flex flex-col items-center text-center w-full px-2">
-            <div id="gift-box-btn" role="button" tabindex="0" class="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center cursor-pointer mb-6 transition-transform hover:scale-105 active:scale-95">
-                <div class="absolute inset-3 rounded-full bg-amber-500/15 blur-2xl"></div>
-                <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_18px_28px_rgba(0,0,0,0.65)]">
-                    <defs>
-                        <linearGradient id="boxBody" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#9f1239"/><stop offset="100%" stop-color="#6b0f2b"/>
-                        </linearGradient>
-                        <linearGradient id="boxLid" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#be123c"/><stop offset="100%" stop-color="#881337"/>
-                        </linearGradient>
-                        <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#d97706"/><stop offset="100%" stop-color="#92400e"/>
-                        </linearGradient>
-                    </defs>
-                    <rect x="42" y="88" width="116" height="84" rx="8" fill="url(#boxBody)"/>
-                    <rect x="90" y="88" width="20" height="84" fill="url(#ribbonGold)"/>
-                    <rect x="34" y="68" width="132" height="24" rx="6" fill="url(#boxLid)"/>
-                    <rect x="90" y="68" width="20" height="24" fill="url(#ribbonGold)"/>
-                    <path d="M100 68 C78 40, 52 52, 74 68 Z" fill="url(#ribbonGold)"/>
-                    <path d="M100 68 C122 40, 148 52, 126 68 Z" fill="url(#ribbonGold)"/>
-                    <circle cx="100" cy="68" r="7" fill="#fef3c7"/>
-                </svg>
-            </div>
-
             <h1 class="font-editorial text-3xl sm:text-5xl text-amber-100 leading-snug mb-8 drop-shadow">
                 <span class="recipient-name">আতিক</span>, তোমার জন্য একটা সারপ্রাইজ
             </h1>
-
-            <button id="btn-start-surprise" type="button" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-700 to-amber-600 hover:from-rose-600 hover:to-amber-500 border border-amber-200/30 text-amber-50 font-semibold text-base sm:text-lg shadow-[0_12px_28px_rgba(0,0,0,0.45)] transition transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-2.5">
+            <button id="btn-start-surprise" type="button" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-rose-700 to-amber-600 border border-amber-200/30 text-amber-50 font-semibold text-base sm:text-lg shadow-lg active:scale-95 flex items-center gap-2.5">
                 <span>সারপ্রাইজটি খোলো</span>
                 <span>🎁</span>
             </button>
         </section>
 
-        <!-- STAGE SCREEN (#stageScreen): CAKE, LIGHTER, BLOW & SLICE -->
         <section id="stageScreen" class="hidden flex-col items-center text-center w-full">
-            <div id="cake-instruction-pill" class="instruction-pill px-4 py-2 rounded-full text-xs sm:text-sm text-amber-200 font-medium mb-3 flex items-center gap-2 max-w-[95%]">
-                <span id="cake-instruction-icon" class="text-base">🔥</span>
+            <div class="instruction-pill px-4 py-2 rounded-full text-xs sm:text-sm text-amber-200 font-medium mb-3 flex items-center gap-2">
+                <span id="cake-instruction-icon">🔥</span>
                 <span id="cake-instruction-text">গ্যাস লাইটারটি টেনে নিয়ে প্রতিটি মোমবাতির শিখায় ছোঁয়াও</span>
             </div>
 
-            <div class="min-h-[64px] flex flex-col items-center justify-center px-2">
-                <h2 id="cake-headline" class="font-editorial text-3xl sm:text-5xl text-amber-100 drop-shadow">
-                    শুভ জন্মদিনের কেক, <span class="recipient-name">আতিক</span>!
-                </h2>
-                <p id="cake-progress-text" class="text-xs sm:text-sm text-amber-200/80 mt-1">
-                    জ্বলেছে: ০ / ৫
-                </p>
-            </div>
+            <h2 id="cake-headline" class="font-editorial text-3xl sm:text-5xl text-amber-100 drop-shadow">
+                শুভ জন্মদিনের কেক, <span class="recipient-name">আতিক</span>!
+            </h2>
+            <p id="cake-progress-text" class="text-xs sm:text-sm text-amber-200/80 mt-1">জ্বলেছে: ০ / ৫</p>
 
-            <!-- Interactive 3-Tier Cake Stage -->
             <div id="cake-interactive-area" class="relative my-1 w-[325px] h-[340px] sm:w-[380px] sm:h-[390px] flex items-center justify-center touch-none">
-                <div id="candle-halo" class="absolute inset-0 rounded-full scale-110 pointer-events-none transition-opacity duration-700" style="background: radial-gradient(circle, rgba(245, 180, 85, 0.32) 0%, transparent 70%); opacity: 0.06;"></div>
                 <div id="smoke-layer" class="absolute top-6 left-1/2 -translate-x-1/2 w-40 h-16 pointer-events-none z-20"></div>
-
-                <div id="swipe-guide-overlay" class="hidden absolute inset-0 z-30 pointer-events-none flex-col items-center justify-center">
-                    <div class="w-48 h-0.5 rounded-full bg-gradient-to-r from-transparent via-amber-200 to-transparent opacity-80 mb-2 rotate-12"></div>
-                    <div class="swipe-hand-anim text-3xl drop-shadow-lg">🔪</div>
-                </div>
-
                 <svg id="birthday-cake-svg" viewBox="0 0 300 320" class="w-full h-full overflow-visible drop-shadow-[0_24px_34px_rgba(0,0,0,0.78)]">
                     <defs>
-                        <linearGradient id="plateSilver" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#a8a29e"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#78716c"/>
-                        </linearGradient>
                         <linearGradient id="cakeTier1" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#451a03"/><stop offset="45%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#3b1203"/>
+                            <stop offset="0%" stop-color="#451a03"/><stop offset="50%" stop-color="#7c2d12"/><stop offset="100%" stop-color="#3b1203"/>
                         </linearGradient>
                         <linearGradient id="cakeTier2" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#7f1d1d"/><stop offset="45%" stop-color="#be123c"/><stop offset="100%" stop-color="#6b0f2b"/>
+                            <stop offset="0%" stop-color="#7f1d1d"/><stop offset="50%" stop-color="#be123c"/><stop offset="100%" stop-color="#6b0f2b"/>
                         </linearGradient>
                         <linearGradient id="cakeTier3" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#92400e"/><stop offset="45%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+                            <stop offset="0%" stop-color="#92400e"/><stop offset="50%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
                         </linearGradient>
                         <linearGradient id="creamDrip" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#fffbeb"/><stop offset="100%" stop-color="#fde68a"/>
+                            <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fde68a"/>
                         </linearGradient>
-                        <linearGradient id="candleStick" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#ffffff"/><stop offset="100%" stop-color="#fcd34d"/>
-                        </linearGradient>
-                        <radialGradient id="flameGlowGrad" cx="50%" cy="65%" r="55%">
-                            <stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#fde047"/><stop offset="80%" stop-color="#ea580c"/><stop offset="100%" stop-color="rgba(234, 88, 12, 0)"/>
-                        </radialGradient>
                         <linearGradient id="gasFlameGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-                            <stop offset="0%" stop-color="#0284c7"/><stop offset="45%" stop-color="#38bdf8"/><stop offset="80%" stop-color="#fde047"/><stop offset="100%" stop-color="#ffffff"/>
+                            <stop offset="0%" stop-color="#0284c7"/><stop offset="55%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#ffffff"/>
                         </linearGradient>
-                        <clipPath id="dynamic-clip-a">
-                            <polygon id="poly-piece-a" points="-200,-200 150,-200 150,500 -200,500"/>
-                        </clipPath>
-                        <clipPath id="dynamic-clip-b">
-                            <polygon id="poly-piece-b" points="150,-200 500,-200 500,500 150,500"/>
-                        </clipPath>
-                        <g id="cake-body-art">
+                        <clipPath id="clip-a"><polygon id="poly-a" points="-200,-200 150,-200 150,500 -200,500"/></clipPath>
+                        <clipPath id="clip-b"><polygon id="poly-b" points="150,-200 500,-200 500,500 150,500"/></clipPath>
+                        <g id="cake-body">
                             <path d="M 46 212 L 46 262 C 46 276, 254 276, 254 262 L 254 212 Z" fill="url(#cakeTier1)"/>
-                            <path d="M 46 237 C 46 246, 254 246, 254 237" fill="none" stroke="#fef3c7" stroke-width="3.5" opacity="0.8"/>
                             <ellipse cx="150" cy="212" rx="104" ry="15" fill="#9a3412"/>
-                            <path d="M 46 212 C 46 224, 254 224, 254 212 C 254 228, 238 240, 228 228 C 218 218, 206 244, 194 230 C 182 218, 170 242, 158 228 C 146 218, 134 244, 122 230 C 110 218, 96 242, 84 228 C 72 218, 56 234, 46 220 Z" fill="url(#creamDrip)"/>
-                            <circle cx="68" cy="260" r="3.5" fill="#fde047"/><circle cx="94" cy="264" r="3.5" fill="#fde047"/>
-                            <circle cx="122" cy="266" r="3.5" fill="#fde047"/><circle cx="150" cy="267" r="3.5" fill="#fde047"/>
-                            <circle cx="178" cy="266" r="3.5" fill="#fde047"/><circle cx="206" cy="264" r="3.5" fill="#fde047"/>
-                            <circle cx="232" cy="260" r="3.5" fill="#fde047"/>
-
                             <path d="M 72 162 L 72 206 C 72 217, 228 217, 228 206 L 228 162 Z" fill="url(#cakeTier2)"/>
-                            <path d="M 72 184 C 72 192, 228 192, 228 184" fill="none" stroke="#fffbeb" stroke-width="2.5" opacity="0.7"/>
                             <ellipse cx="150" cy="162" rx="78" ry="12" fill="#e11d48"/>
-                            <path d="M 72 162 C 72 172, 228 172, 228 162 C 228 178, 214 188, 204 176 C 194 166, 182 190, 170 176 C 158 166, 146 190, 134 176 C 122 166, 108 188, 96 176 C 86 166, 77 180, 72 170 Z" fill="url(#creamDrip)"/>
-
                             <path d="M 96 122 L 96 156 C 96 165, 204 165, 204 156 L 204 122 Z" fill="url(#cakeTier3)"/>
-                            <ellipse cx="150" cy="122" rx="54" ry="10" fill="#fffbeb"/>
-                            <path d="M 96 122 C 96 130, 204 130, 204 122 C 204 135, 192 144, 184 134 C 176 125, 166 146, 156 134 C 146 125, 136 146, 126 134 C 116 125, 106 142, 96 130 Z" fill="url(#creamDrip)"/>
-                            <circle cx="97" cy="120" r="5" fill="#e11d48"/><circle cx="203" cy="120" r="5" fill="#e11d48"/>
-                            <circle cx="80" cy="160" r="4" fill="#312e81"/><circle cx="220" cy="160" r="4" fill="#312e81"/>
+                            <ellipse cx="150" cy="122" rx="54" ry="9" fill="#f59e0b"/>
+                            <path d="M 96 122 C 96 130, 204 130, 204 122 C 204 134, 184 142, 150 142 C 116 142, 96 134, 96 122 Z" fill="url(#creamDrip)"/>
                         </g>
                     </defs>
 
-                    <ellipse cx="150" cy="296" rx="54" ry="11" fill="#78716c"/>
-                    <rect x="136" y="272" width="28" height="24" rx="4" fill="#d6d3d1"/>
-                    <ellipse cx="150" cy="272" rx="126" ry="19" fill="url(#plateSilver)"/>
-                    <ellipse cx="150" cy="270" rx="112" ry="14" fill="none" stroke="#e7e5e4" stroke-width="1.5"/>
+                    <ellipse cx="150" cy="274" rx="126" ry="20" fill="#e7e5e4"/>
+                    <g id="cake-whole"><use href="#cake-body"/></g>
+                    <g id="cake-half-a" class="hidden cake-piece-a" clip-path="url(#clip-a)"><use href="#cake-body"/></g>
+                    <g id="cake-half-b" class="hidden cake-piece-b" clip-path="url(#clip-b)"><use href="#cake-body"/></g>
+                    <line id="slice-line" x1="150" y1="115" x2="150" y2="275" stroke="#fef3c7" stroke-width="3" stroke-dasharray="6 5" class="hidden"/>
+                    <g id="candles-container"></g>
 
-                    <g id="cake-piece-a" class="cake-piece-a" clip-path="url(#dynamic-clip-a)">
-                        <use href="#cake-body-art"/>
-                    </g>
-                    <g id="cake-piece-b" class="cake-piece-b" clip-path="url(#dynamic-clip-b)">
-                        <use href="#cake-body-art"/>
-                    </g>
-
-                    <line id="cake-cut-seam" x1="150" y1="115" x2="150" y2="275" stroke="#fef3c7" stroke-width="5" stroke-linecap="round" opacity="0"/>
-                    <line id="cake-cut-inner" x1="150" y1="115" x2="150" y2="275" stroke="#be123c" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round" opacity="0"/>
-
-                    <!-- 5 Candles (per-candle tap target in blow phase) -->
-                    <g id="candles-group" class="transition-opacity duration-500">
-                        <g class="single-candle" data-candle-index="0">
-                            <rect x="102" y="48" width="16" height="72" fill="transparent"/>
-                            <rect x="106" y="87" width="8" height="32" rx="2.5" fill="url(#candleStick)"/>
-                            <line x1="110" y1="87" x2="110" y2="81" stroke="#292524" stroke-width="2" stroke-linecap="round"/>
-                            <g id="flame-0" class="candle-flame">
-                                <path d="M 110 55 C 118 66, 117 78, 110 81 C 103 78, 102 66, 110 55 Z" fill="url(#flameGlowGrad)"/>
-                                <path d="M 110 64 C 114 70, 114 77, 110 79 C 106 77, 106 70, 110 64 Z" fill="#ffffff"/>
-                            </g>
-                        </g>
-                        <g class="single-candle" data-candle-index="1">
-                            <rect x="122" y="43" width="16" height="76" fill="transparent"/>
-                            <rect x="126" y="82" width="8" height="36" rx="2.5" fill="url(#candleStick)"/>
-                            <line x1="130" y1="82" x2="130" y2="76" stroke="#292524" stroke-width="2" stroke-linecap="round"/>
-                            <g id="flame-1" class="candle-flame">
-                                <path d="M 130 50 C 138 61, 137 73, 130 76 C 123 73, 122 61, 130 50 Z" fill="url(#flameGlowGrad)"/>
-                                <path d="M 130 59 C 134 65, 134 72, 130 74 C 126 72, 126 65, 130 59 Z" fill="#ffffff"/>
-                            </g>
-                        </g>
-                        <g class="single-candle" data-candle-index="2">
-                            <rect x="142" y="36" width="16" height="82" fill="transparent"/>
-                            <rect x="145.5" y="77" width="9" height="40" rx="3" fill="url(#candleStick)"/>
-                            <line x1="150" y1="77" x2="150" y2="70" stroke="#292524" stroke-width="2" stroke-linecap="round"/>
-                            <g id="flame-2" class="candle-flame">
-                                <path d="M 150 42 C 159 54, 158 67, 150 70 C 142 67, 141 54, 150 42 Z" fill="url(#flameGlowGrad)"/>
-                                <path d="M 150 52 C 154 59, 154 66, 150 68 C 146 66, 146 59, 150 52 Z" fill="#ffffff"/>
-                            </g>
-                        </g>
-                        <g class="single-candle" data-candle-index="3">
-                            <rect x="162" y="43" width="16" height="76" fill="transparent"/>
-                            <rect x="166" y="82" width="8" height="36" rx="2.5" fill="url(#candleStick)"/>
-                            <line x1="170" y1="82" x2="170" y2="76" stroke="#292524" stroke-width="2" stroke-linecap="round"/>
-                            <g id="flame-3" class="candle-flame">
-                                <path d="M 170 50 C 178 61, 177 73, 170 76 C 163 73, 162 61, 170 50 Z" fill="url(#flameGlowGrad)"/>
-                                <path d="M 170 59 C 174 65, 174 72, 170 74 C 166 72, 166 65, 170 59 Z" fill="#ffffff"/>
-                            </g>
-                        </g>
-                        <g class="single-candle" data-candle-index="4">
-                            <rect x="182" y="48" width="16" height="72" fill="transparent"/>
-                            <rect x="186" y="87" width="8" height="32" rx="2.5" fill="url(#candleStick)"/>
-                            <line x1="190" y1="87" x2="190" y2="81" stroke="#292524" stroke-width="2" stroke-linecap="round"/>
-                            <g id="flame-4" class="candle-flame">
-                                <path d="M 190 55 C 198 66, 197 78, 190 81 C 183 78, 182 66, 190 55 Z" fill="url(#flameGlowGrad)"/>
-                                <path d="M 190 64 C 194 70, 194 77, 190 79 C 186 77, 186 70, 190 64 Z" fill="#ffffff"/>
-                            </g>
-                        </g>
-                    </g>
-
-                    <!-- Draggable Gas Lighter (#lighter, strictly drag-only) -->
-                    <g id="lighter" style="cursor: grab;" transform="translate(18, 154) rotate(-25)">
-                        <rect x="-24" y="-48" width="76" height="128" fill="transparent"/>
-                        <path id="gas-lighter-jet" class="gas-jet" d="M 14 -2 C 20 -16, 18 -30, 14 -36 C 10 -30, 8 -16, 14 -2 Z" fill="url(#gasFlameGrad)"/>
-                        <rect x="8" y="0" width="12" height="16" rx="2.5" fill="#e7e5e4" stroke="#57534e" stroke-width="1"/>
-                        <rect x="3" y="16" width="22" height="52" rx="5" fill="#be123c" stroke="#fda4af" stroke-width="1.2"/>
-                        <rect x="7" y="21" width="5" height="40" rx="2" fill="#fda4af" opacity="0.35"/>
-                        <rect x="23" y="15" width="6" height="12" rx="2" fill="#292524"/>
-                        <circle id="lighter-ring-hint" cx="14" cy="40" r="24" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8"/>
+                    <g id="gas-lighter" transform="translate(215, 248)" class="cursor-grab active:cursor-grabbing">
+                        <rect x="0" y="20" width="38" height="58" rx="9" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                        <rect x="6" y="4" width="26" height="18" rx="4" fill="#cbd5e1"/>
+                        <path id="lighter-flame" d="M 19 4 C 11 -8, 15 -24, 19 -33 C 23 -24, 27 -8, 19 4 Z" fill="url(#gasFlameGrad)" class="gas-jet"/>
                     </g>
                 </svg>
             </div>
 
-            <!-- Mic Blow Controls (shown only during 'blow' phase) -->
-            <div id="mic-controls-box" class="hidden flex-col items-center gap-2 mt-1">
-                <button id="btn-enable-mic" type="button" class="px-5 py-2.5 rounded-full bg-amber-300/15 hover:bg-amber-300/25 border border-amber-200/35 text-xs sm:text-sm text-amber-200 font-medium flex items-center gap-2 transition active:scale-95">
-                    <span>🎤</span>
-                    <span id="mic-btn-label">মাইক চালু করো</span>
-                </button>
-                <div id="mic-meter-wrap" class="hidden w-56 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-white/15">
-                    <div id="mic-meter-bar" class="h-full w-0 bg-gradient-to-r from-amber-300 via-orange-400 to-rose-500 transition-all duration-75"></div>
-                </div>
-                <p id="mic-status-msg" class="text-xs text-amber-200/75"></p>
-            </div>
-
-            <!-- Next Step Button -> Envelope -->
-            <div id="after-cut-cta" class="hidden mt-3">
-                <button id="btn-to-letter" type="button" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-700 to-amber-600 hover:from-rose-600 hover:to-amber-500 border border-amber-200/30 text-amber-50 font-semibold text-base sm:text-lg shadow-[0_12px_28px_rgba(0,0,0,0.45)] transition transform hover:-translate-y-0.5 active:scale-95 flex items-center gap-2">
-                    <span>খামটি খোলো</span>
-                    <span>✉️</span>
-                </button>
-            </div>
+            <button id="btn-next-to-letter" type="button" class="hidden mt-3 px-7 py-3 rounded-full bg-gradient-to-r from-amber-600 to-rose-700 text-amber-50 font-semibold shadow-lg">
+                চিঠিটি পড়ো ✉️
+            </button>
         </section>
 
-        <!-- ENVELOPE & PEN-ANIMATED LETTER -->
-        <section id="step-letter" class="hidden flex-col items-center w-full">
-            <div id="envelope-instruction" class="instruction-pill px-4 py-1.5 rounded-full text-xs sm:text-sm text-amber-200 font-medium mb-5">
-                <span>মোমের সিল ভাঙা খামটি খুলে চিঠি পড়ো</span>
-            </div>
-
-            <div id="envelopeStage" class="envelope-wrapper my-4 flex flex-col items-center gap-4">
-                <div id="envelopeBox" role="button" tabindex="0" class="envelope-body">
+        <section id="letterScreen" class="hidden flex-col items-center w-full px-1">
+            <div id="envelope-box" class="envelope-wrapper my-4 flex flex-col items-center">
+                <div id="envelope-body" class="envelope-body">
                     <div class="envelope-flap"></div>
                     <div class="envelope-pocket"></div>
-                    <div class="wax-seal">
-                        <span class="recipient-name">আতিক</span>
-                    </div>
-                    <div class="absolute bottom-3 w-full text-center z-10 text-xs font-semibold text-amber-950/80">
-                        <span class="recipient-name">আতিক</span>-এর জন্য একটি চিঠি
-                    </div>
+                    <div class="wax-seal">আতিক</div>
                 </div>
-                <button id="openEnvelopeBtn" type="button" class="px-6 py-2.5 rounded-full bg-amber-200/15 hover:bg-amber-200/25 border border-amber-200/40 text-amber-100 text-sm font-semibold shadow transition active:scale-95">
-                    ✉️ চিঠি খোলো
-                </button>
+                <p class="text-xs sm:text-sm text-amber-200/85 mt-4">খামের ওপর চাপো</p>
             </div>
 
-            <div id="letterSheet" class="hidden w-full max-w-lg flex-col items-center max-h-[72dvh] overflow-y-auto rounded-xl pr-0.5">
-                <div class="letter-sheet w-full rounded-xl p-6 sm:p-8 pl-9 sm:pl-11 text-left">
-                    <div class="flex items-center justify-between border-b border-amber-900/15 pb-2.5 mb-4">
-                        <span id="letter-greeting-display" class="font-editorial font-bold text-2xl sm:text-3xl text-rose-900">
-                            আতিক,
-                        </span>
-                        <span class="text-xs text-amber-950/65 font-medium">শুভ জন্মদিন</span>
-                    </div>
-
-                    <div id="letter-scroll-box" class="font-editorial text-base sm:text-[18px] leading-[2.15rem] text-stone-800 whitespace-pre-line">
-                        <span id="letter-typed-text"></span><span id="penNib" class="writing-pen" aria-hidden="true">
-                            <svg viewBox="0 0 36 36" class="w-full h-full overflow-visible">
-                                <path d="M 14 18 L 30 2 C 32 0, 35 3, 33 5 L 17 21 Z" fill="#1c1917"/>
-                                <path d="M 13 19 L 16 22 L 18 20 L 15 17 Z" fill="#d97706"/>
-                                <path d="M 13 19 L 4 28 L 15 22 Z" fill="#f59e0b" stroke="#92400e" stroke-width="0.7"/>
-                                <line x1="4" y1="28" x2="10" y2="22" stroke="#451a03" stroke-width="0.9"/>
-                                <circle cx="4" cy="28" r="1.4" fill="#7f1d1d"/>
-                            </svg>
-                        </span>
-                    </div>
-
-                    <div class="mt-6 pt-3 border-t border-amber-900/15 flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-2 text-xs">
-                            <button id="btn-skip-typing" type="button" class="px-3 py-1.5 rounded-lg bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 font-medium transition">
-                                পুরোটা দেখো
-                            </button>
-                            <button id="btn-replay-typing" type="button" class="px-3 py-1.5 rounded-lg bg-rose-900/10 hover:bg-rose-900/20 text-rose-900 font-medium transition">
-                                আবার লিখুক ↻
-                            </button>
-                            <button id="btn-toggle-pen-sound" type="button" class="px-3 py-1.5 rounded-lg bg-stone-900/10 hover:bg-stone-900/20 text-stone-900 font-medium transition">
-                                🖋️ সাউন্ড চালু
-                            </button>
-                        </div>
-                        <span id="letter-signature-display" class="font-editorial font-bold text-base sm:text-lg text-rose-900">
-                            — তোমার প্রিয় রাসেল
-                        </span>
-                    </div>
-                </div>
-
-                <div class="mt-6 mb-4 flex flex-wrap items-center justify-center gap-3">
-                    <button id="btn-back-cake" type="button" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-sm text-slate-200 transition active:scale-95">
-                        ← কেক দেখো
-                    </button>
-                    <button id="btn-restart-journey" type="button" class="px-6 py-2.5 rounded-full bg-slate-800 hover:bg-slate-700 border border-amber-200/25 text-sm font-medium text-amber-100 shadow-lg transition active:scale-95">
-                        শুরু থেকে আবার দেখো
-                    </button>
-                </div>
-            </div>
+            <article id="letter-paper" class="hidden letter-sheet w-full rounded-2xl p-6 sm:p-8 max-h-[66dvh] overflow-y-auto">
+                <div id="letter-content" class="font-editorial text-lg sm:text-xl leading-[2.15rem] whitespace-pre-line"></div>
+                <span id="writing-pen" class="writing-pen settled">✒️</span>
+            </article>
         </section>
-
     </main>
 
-    <!-- CUSTOMIZE MODAL -->
-    <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-[#161d2e] border border-amber-200/20 rounded-2xl w-full max-w-lg p-5 sm:p-6 text-slate-100 shadow-2xl my-auto">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
-                <h3 class="text-lg sm:text-xl font-bold text-amber-200 flex items-center gap-2">
-                    <span>⚙️</span>
-                    <span>চিঠি ও নাম সাজাও</span>
-                </h3>
-                <button id="btn-close-customize" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm">✕</button>
-            </div>
-
-            <div class="space-y-4 text-sm max-h-[68vh] overflow-y-auto pr-1">
-                <div>
-                    <label for="cust-name" class="block text-slate-200 mb-1 font-medium">যার জন্মদিন তার নাম:</label>
-                    <input id="cust-name" type="text" value="আতিক" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-amber-300">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                        <label for="cust-greeting" class="block text-slate-200 mb-1 text-xs">চিঠির সম্বোধন:</label>
-                        <input id="cust-greeting" type="text" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-xs text-white focus:outline-none">
-                    </div>
-                    <div>
-                        <label for="cust-signature" class="block text-slate-200 mb-1 text-xs">নিচে তোমার স্বাক্ষর:</label>
-                        <input id="cust-signature" type="text" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-xs text-white focus:outline-none">
-                    </div>
-                </div>
-                <div>
-                    <label for="cust-letter" class="block text-slate-200 mb-1 font-medium">চিঠির মূল লেখা:</label>
-                    <textarea id="cust-letter" rows="6" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:border-amber-300 leading-relaxed"></textarea>
-                </div>
-
-                <div class="bg-amber-400/10 border border-amber-300/25 rounded-xl p-3.5 space-y-2.5">
-                    <p class="text-xs font-semibold text-amber-200">📤 আতিককে পাঠানোর জন্য নিচের বাটন ব্যবহার করো:</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <button id="btn-download-html" type="button" class="px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold shadow transition active:scale-95 flex items-center justify-center gap-1.5">
-                            <span>📥</span>
-                            <span>ফাইল ডাউনলোড (.html)</span>
-                        </button>
-                        <button id="btn-copy-link" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-amber-100 text-xs font-semibold shadow transition active:scale-95 flex items-center justify-center gap-1.5">
-                            <span>🔗</span>
-                            <span>শেয়ার লিংক কপি করো</span>
-                        </button>
-                    </div>
-                    <p id="share-feedback" class="hidden text-xs text-emerald-300 font-medium text-center"></p>
-                </div>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-end gap-2">
-                <button id="btn-save-customize" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-700 to-amber-600 text-sm font-bold text-white shadow-lg transition active:scale-95">
-                    পরিবর্তন সেভ করো ✓
-                </button>
+    <div id="customize-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-amber-200/25 rounded-2xl p-5 w-full max-w-md space-y-3">
+            <h3 class="font-editorial text-2xl text-amber-100">চিঠি সাজাও</h3>
+            <label class="block text-xs text-amber-200/80">নাম</label>
+            <input id="input-recipient" type="text" class="w-full px-3 py-2 rounded-lg bg-slate-800 text-amber-50 border border-slate-700" value="আতিক">
+            <label class="block text-xs text-amber-200/80">চিঠি</label>
+            <textarea id="input-letter" rows="7" class="w-full px-3 py-2 rounded-lg bg-slate-800 text-amber-50 border border-slate-700"></textarea>
+            <div class="flex justify-end gap-2 pt-2">
+                <button id="btn-cancel-customize" type="button" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300">বাতিল</button>
+                <button id="btn-save-customize" type="button" class="px-4 py-2 rounded-lg bg-amber-600 text-white font-semibold">সেভ</button>
             </div>
         </div>
     </div>
 
-    <script id="baked-wish-data" type="application/json">null</script>
     <script>
-        const defaultData = {
-            name: 'আতিক',
-            greeting: 'আতিক,',
-            signature: '— তোমার প্রিয় রাসেল',
-            letter: `জন্মদিনের অশেষ শুভেচ্ছা, আতিক।
+        const DEFAULT_LETTER = `প্রিয় আতিক,
 
-আমাদের একসঙ্গে কোনো ফ্রেমবন্দি স্মৃতি নেই, দেখা হওয়ার গল্পও খুব বেশি নয়। অথচ অদ্ভুতভাবে, দূরত্বের সমস্ত সীমানা পেরিয়ে তুমি হয়ে উঠেছ ভীষণ আপন একজন। কিছু মানুষের সঙ্গে প্রতিদিন দেখা হওয়ার প্রয়োজন পড়ে না, পাশাপাশি বসে থাকারও দরকার হয় না—তারা নিঃশব্দেই মনের এক বিশেষ জায়গা জুড়ে থাকে। তুমি ঠিক তেমনই একজন।
+শুভ জন্মদিন বন্ধু! দূরত্ব বা সময়ের হিসাব যাই হোক, আমাদের বন্ধুত্বের জায়গাটা আজও একই রকম উষ্ণ।
 
-পৃথিবীর সব কথা সবাইকে বলা যায় না। কিছু না বলা অনুভূতি, জমে থাকা অভিমান, কিংবা দিনশেষের ক্লান্তিগুলো প্রকাশ করার জন্য এমন একজন মানুষ লাগে, যার কাছে নিজেকে আড়াল করতে হয় না। আমার কাছে তুমি সেই নির্ভরতার নাম।
+নতুন বছর তোমার জীবনে শান্তি, সুস্থতা আর সব স্বপ্ন পূরণের আলো নিয়ে আসুক।
 
-জীবনে হয়তো আমাদের দেখা হওয়ার মুহূর্তগুলো খুব বেশি নয়, কিন্তু কিছু সম্পর্কের গভীরতা সময় কিংবা দূরত্বের মাপকাঠিতে মাপা যায় না। আমাদের সম্পর্কটাও তেমনই থাকুক—সহজ, অকৃত্রিম আর নিঃশব্দে সুন্দর।
+তোমার প্রিয় রাসেল`;
 
-জন্মদিনে একটাই প্রার্থনা, জীবনের পথচলা যেন তোমার প্রতি খুব বেশি কঠোর না হয়। অনাকাঙ্ক্ষিত দুঃখগুলো দূরে থাকুক, ক্লান্ত দিনগুলোর শেষে নেমে আসুক প্রশান্তি। তোমার ছোট ছোট ইচ্ছেগুলো পূর্ণতা পাক, আর প্রতিটি নতুন সকাল তোমার জন্য বয়ে আনুক নতুন কোনো আনন্দ।
+        let phase = 'start';
+        let blowPhaseStartedAt = 0;
+        let micStream = null, audioCtx = null, analyser = null, micRaf = null;
+        let baselineNoise = 0.04, blowFrames = 0;
+        let isDraggingLighter = false, lighterOffset = { x: 0, y: 0 };
+        let sliceStart = null, isSliced = false;
 
-ভালো থেকো, নিজের মতো করে। জীবনের ভিড়ে নিজের সুন্দর সত্তাটুকু কখনো হারিয়ে ফেলো না।
-
-শুভ জন্মদিন, আতিক।
-
-ইতি,
-তোমার প্রিয় রাসেল।`
-        };
-
-        let wishData = { ...defaultData };
-
-        const melodyNotes = [
-            { f: 392.00, d: 0.35 }, { f: 392.00, d: 0.35 }, { f: 440.00, d: 0.65 }, { f: 392.00, d: 0.65 },
-            { f: 523.25, d: 0.65 }, { f: 493.88, d: 1.15 },
-            { f: 392.00, d: 0.35 }, { f: 392.00, d: 0.35 }, { f: 440.00, d: 0.65 }, { f: 392.00, d: 0.65 },
-            { f: 587.33, d: 0.65 }, { f: 523.25, d: 1.15 },
-            { f: 392.00, d: 0.35 }, { f: 392.00, d: 0.35 }, { f: 783.99, d: 0.65 }, { f: 659.25, d: 0.65 },
-            { f: 523.25, d: 0.65 }, { f: 493.88, d: 0.65 }, { f: 440.00, d: 1.10 },
-            { f: 698.46, d: 0.35 }, { f: 698.46, d: 0.35 }, { f: 659.25, d: 0.65 }, { f: 523.25, d: 0.65 },
-            { f: 587.33, d: 0.65 }, { f: 523.25, d: 1.30 }
+        const CANDLES = [
+            { x: 112, y: 118 },
+            { x: 131, y: 112 },
+            { x: 150, y: 109 },
+            { x: 169, y: 112 },
+            { x: 188, y: 118 }
         ];
+        const candleState = CANDLES.map(() => ({ lit: false, blown: false }));
 
-        const state = {
-            phase: 'ignite', // 'ignite' | 'blow' | 'cut' | 'done'
-            candlesLit: [false, false, false, false, false],
-            blowProgress: 0,
-            ambientLow: null,
-            cakeCut: false,
-            envelopeOpened: false,
-            musicPlaying: false,
-            penSoundEnabled: true,
-            lastPenSoundAt: 0,
-            musicTimer: null,
-            audioCtx: null,
-            micStream: null,
-            micAnalyser: null,
-            micRaf: null,
-            micReady: false,
-            typingTimer: null,
-            typingIndex: 0,
-            isDraggingLighter: false,
-            isDraggingCake: false,
-            dragStart: null,
-            dragCurrent: null,
-            pointerDownPos: null,
-            pointerMoved: false
-        };
+        const startScreen = document.getElementById('startScreen');
+        const stageScreen = document.getElementById('stageScreen');
+        const letterScreen = document.getElementById('letterScreen');
+        const candlesContainer = document.getElementById('candles-container');
+        const lighterEl = document.getElementById('gas-lighter');
+        const cakeSvg = document.getElementById('birthday-cake-svg');
+        const instructionText = document.getElementById('cake-instruction-text');
+        const instructionIcon = document.getElementById('cake-instruction-icon');
+        const progressText = document.getElementById('cake-progress-text');
 
-        function $(id) { return document.getElementById(id); }
-
-        function ensureAudioCtx() {
-            try {
-                const Ctx = window.AudioContext || window.webkitAudioContext;
-                if (!Ctx) return null;
-                if (!state.audioCtx) state.audioCtx = new Ctx();
-                if (state.audioCtx.state === 'suspended') {
-                    state.audioCtx.resume().catch(() => {});
-                }
-                return state.audioCtx;
-            } catch (_) {
-                return null;
-            }
+        const starsLayer = document.getElementById('stars-layer');
+        for (let i = 0; i < 45; i++) {
+            const s = document.createElement('div');
+            s.className = 'star';
+            const size = 1 + Math.random() * 2.5;
+            s.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--dur:${3+Math.random()*4}s`;
+            starsLayer.appendChild(s);
         }
 
-        function playChime() {
-            const ctx = ensureAudioCtx();
-            if (!ctx) return;
-            const now = ctx.currentTime;
-            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-                try {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(freq, now + i * 0.08);
-                    gain.gain.setValueAtTime(0.001, now + i * 0.08);
-                    gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.08 + 0.03);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.08 + 0.75);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now + i * 0.08);
-                    osc.stop(now + i * 0.08 + 0.8);
-                } catch (_) {}
-            });
-        }
-
-        function playPuffSound() {
-            const ctx = ensureAudioCtx();
-            if (!ctx) return;
-            try {
-                const duration = 0.14;
-                const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * duration));
-                const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < sampleCount; i++) {
-                    const env = Math.pow(1 - i / sampleCount, 1.8);
-                    data[i] = (Math.random() * 2 - 1) * env;
-                }
-                const noise = ctx.createBufferSource();
-                noise.buffer = buffer;
-
-                const filter = ctx.createBiquadFilter();
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(900, ctx.currentTime);
-                filter.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + duration);
-
-                const gain = ctx.createGain();
-                gain.gain.setValueAtTime(0.12, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(ctx.destination);
-                noise.start();
-            } catch (_) {}
-        }
-
-        function playSliceSound() {
-            const ctx = ensureAudioCtx();
-            if (!ctx) return;
-            try {
-                const now = ctx.currentTime;
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sawtooth';
-                osc.frequency.setValueAtTime(680, now);
-                osc.frequency.exponentialRampToValueAtTime(190, now + 0.16);
-                gain.gain.setValueAtTime(0.06, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start(now);
-                osc.stop(now + 0.19);
-            } catch (_) {}
-        }
-
-        // Subtle, throttled Web Audio API fountain-pen scratch sound
-        function playPenScratchSound() {
-            if (!state.penSoundEnabled) return;
-            const nowMs = performance.now();
-            if (nowMs - state.lastPenSoundAt < 75) return;
-            state.lastPenSoundAt = nowMs;
-
-            const ctx = ensureAudioCtx();
-            if (!ctx) return;
-            try {
-                const duration = 0.035;
-                const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * duration));
-                const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-                const data = buffer.getChannelData(0);
-                for (let i = 0; i < sampleCount; i++) {
-                    const env = Math.pow(1 - i / sampleCount, 2.2);
-                    data[i] = (Math.random() * 2 - 1) * env * 0.28;
-                }
-
-                const noise = ctx.createBufferSource();
-                noise.buffer = buffer;
-
-                const filter = ctx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(2200 + Math.random() * 1300, ctx.currentTime);
-                filter.Q.setValueAtTime(2.6, ctx.currentTime);
-
-                const gain = ctx.createGain();
-                gain.gain.setValueAtTime(0.045, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
-
-                noise.connect(filter);
-                filter.connect(gain);
-                gain.connect(ctx.destination);
-                noise.start();
-            } catch (_) {}
-        }
-
-        function updatePenSoundUI() {
-            const btn = $('btn-toggle-pen-sound');
-            if (!btn) return;
-            btn.textContent = state.penSoundEnabled ? '🖋️ সাউন্ড চালু' : '🔇 সাউন্ড বন্ধ';
-        }
-
-        function startMelody() {
-            const ctx = ensureAudioCtx();
-            if (!ctx) return;
-            stopMelody();
-            state.musicPlaying = true;
-            updateMusicUI();
-            let idx = 0;
-            const playNext = () => {
-                if (!state.musicPlaying || !state.audioCtx) return;
-                const note = melodyNotes[idx % melodyNotes.length];
-                const now = state.audioCtx.currentTime;
-                try {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(note.f, now);
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(0.11, now + 0.04);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + note.d);
-                    osc.connect(gain);
-                    gain.connect(state.audioCtx.destination);
-                    osc.start(now);
-                    osc.stop(now + note.d + 0.04);
-                } catch (_) {}
-                idx++;
-                state.musicTimer = setTimeout(playNext, note.d * 1000);
-            };
-            playNext();
-        }
-
-        function stopMelody() {
-            state.musicPlaying = false;
-            if (state.musicTimer) {
-                clearTimeout(state.musicTimer);
-                state.musicTimer = null;
-            }
-            updateMusicUI();
-        }
-
-        function updateMusicUI() {
-            const icon = $('music-icon');
-            const text = $('music-text');
-            if (icon) icon.textContent = state.musicPlaying ? '🔊' : '🔇';
-            if (text) text.textContent = state.musicPlaying ? 'মিউজিক চালু' : 'মিউজিক বন্ধ';
-        }
-
-        function loadSavedOrSharedData() {
-            try {
-                const bakedEl = $('baked-wish-data');
-                if (bakedEl && bakedEl.textContent && bakedEl.textContent.trim() !== 'null') {
-                    const parsed = JSON.parse(bakedEl.textContent);
-                    if (parsed && typeof parsed === 'object') {
-                        wishData = { ...defaultData, ...parsed };
-                    }
-                }
-            } catch (_) {}
-            try {
-                const params = new URLSearchParams(window.location.search);
-                const encoded = params.get('w');
-                if (encoded) {
-                    const jsonStr = decodeURIComponent(escape(atob(encoded)));
-                    const parsed = JSON.parse(jsonStr);
-                    if (parsed && typeof parsed === 'object') {
-                        wishData = { ...defaultData, ...parsed };
-                    }
-                }
-            } catch (_) {}
-        }
-
-        function applyWishDataToDOM() {
-            const name = (wishData.name || 'আতিক').trim();
-            document.querySelectorAll('.recipient-name').forEach(el => {
-                el.textContent = name;
-            });
-            const greetingEl = $('letter-greeting-display');
-            const sigEl = $('letter-signature-display');
-            if (greetingEl) greetingEl.textContent = wishData.greeting || `${name},`;
-            if (sigEl) sigEl.textContent = wishData.signature || '— তোমার প্রিয় রাসেল';
-            if ($('cust-name')) $('cust-name').value = name;
-            if ($('cust-greeting')) $('cust-greeting').value = wishData.greeting || `${name},`;
-            if ($('cust-signature')) $('cust-signature').value = wishData.signature || '— তোমার প্রিয় রাসেল';
-            if ($('cust-letter')) $('cust-letter').value = wishData.letter || defaultData.letter;
-        }
-
-        // --- Stars & Lanterns ---
-        function initStars() {
-            const layer = $('stars-layer');
-            if (!layer) return;
-            layer.innerHTML = '';
-            for (let i = 0; i < 55; i++) {
-                const s = document.createElement('div');
-                s.className = 'star';
-                const size = 1 + Math.random() * 2.2;
-                s.style.width = `${size}px`;
-                s.style.height = `${size}px`;
-                s.style.left = `${Math.random() * 100}%`;
-                s.style.top = `${Math.random() * 75}%`;
-                s.style.setProperty('--dur', `${2.8 + Math.random() * 4.2}s`);
-                s.style.animationDelay = `${Math.random() * 3}s`;
-                layer.appendChild(s);
-            }
-        }
-
-        function spawnLantern() {
-            const layer = $('lanterns-layer');
-            if (!layer || layer.children.length > 10) return;
-            const el = document.createElement('div');
-            el.className = 'lantern';
-            el.style.left = `${6 + Math.random() * 88}%`;
-            el.style.setProperty('--ldur', `${15 + Math.random() * 9}s`);
-            el.innerHTML = `<svg width="26" height="36" viewBox="0 0 26 36"><path d="M5 6 Q13 0 21 6 L18 30 Q13 33 8 30 Z" fill="#f59e0b" fill-opacity="0.82" stroke="#fde68a" stroke-width="1"/><ellipse cx="13" cy="18" rx="4" ry="7" fill="#fef3c7" opacity="0.75"/></svg>`;
-            layer.appendChild(el);
-            setTimeout(() => el.remove(), 25000);
-        }
-
-        // --- Canvas FX (Fireworks, Confetti & Balloons) ---
-        const fxCanvas = $('fx-canvas');
-        const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
-        let particles = [];
-
-        function resizeFxCanvas() {
-            if (!fxCanvas) return;
-            fxCanvas.width = window.innerWidth;
-            fxCanvas.height = window.innerHeight;
-        }
-
-        function launchCelebrationBurst() {
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            const colors = ['#fde047', '#fb7185', '#38bdf8', '#a78bfa', '#34d399', '#fed7aa'];
-            for (let b = 0; b < 4; b++) {
-                const cx = w * (0.2 + Math.random() * 0.6);
-                const cy = h * (0.18 + Math.random() * 0.32);
-                for (let i = 0; i < 28; i++) {
-                    const angle = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
-                    const speed = 2.2 + Math.random() * 5.2;
-                    particles.push({
-                        x: cx, y: cy,
-                        vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed,
-                        life: 1,
-                        decay: 0.014 + Math.random() * 0.014,
-                        size: 2.5 + Math.random() * 3.5,
-                        color: colors[Math.floor(Math.random() * colors.length)],
-                        shape: Math.random() > 0.45 ? 'circle' : 'rect',
-                        rot: Math.random() * Math.PI * 2,
-                        vRot: (Math.random() - 0.5) * 0.22
-                    });
-                }
-            }
-            for (let i = 0; i < 45; i++) {
-                particles.push({
-                    x: Math.random() * w,
-                    y: -15 - Math.random() * 80,
-                    vx: (Math.random() - 0.5) * 2.2,
-                    vy: 2 + Math.random() * 3.5,
-                    life: 1.2,
-                    decay: 0.008 + Math.random() * 0.006,
-                    size: 5 + Math.random() * 5,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    shape: 'rect',
-                    rot: Math.random() * Math.PI * 2,
-                    vRot: (Math.random() - 0.5) * 0.25
-                });
-            }
-            for (let i = 0; i < 10; i++) {
-                particles.push({
-                    x: w * (0.1 + Math.random() * 0.8),
-                    y: h + 30 + Math.random() * 90,
-                    vx: (Math.random() - 0.5) * 0.9,
-                    vy: -(1.4 + Math.random() * 1.4),
-                    life: 1.4,
-                    decay: 0.0045 + Math.random() * 0.003,
-                    size: 11 + Math.random() * 5,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    shape: 'balloon',
-                    rot: 0,
-                    vRot: 0
-                });
-            }
-            for (let i = 0; i < 6; i++) setTimeout(spawnLantern, i * 280);
-        }
-
-        function animateFX() {
-            if (fxCtx && fxCanvas) {
-                fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-                for (let i = particles.length - 1; i >= 0; i--) {
-                    const p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    if (p.shape === 'balloon') {
-                        p.x += Math.sin(p.y * 0.025) * 0.45;
-                    } else {
-                        p.vy += 0.07;
-                    }
-                    p.rot += p.vRot;
-                    p.life -= p.decay;
-                    if (p.life <= 0) {
-                        particles.splice(i, 1);
-                        continue;
-                    }
-                    fxCtx.save();
-                    fxCtx.globalAlpha = Math.max(0, Math.min(1, p.life));
-                    fxCtx.translate(p.x, p.y);
-                    fxCtx.rotate(p.rot);
-                    fxCtx.fillStyle = p.color;
-                    if (p.shape === 'circle') {
-                        fxCtx.beginPath();
-                        fxCtx.arc(0, 0, p.size, 0, Math.PI * 2);
-                        fxCtx.fill();
-                    } else if (p.shape === 'balloon') {
-                        fxCtx.beginPath();
-                        fxCtx.ellipse(0, 0, p.size * 0.82, p.size, 0, 0, Math.PI * 2);
-                        fxCtx.fill();
-                        fxCtx.strokeStyle = 'rgba(255,255,255,0.45)';
-                        fxCtx.lineWidth = 1;
-                        fxCtx.beginPath();
-                        fxCtx.moveTo(0, p.size);
-                        fxCtx.lineTo(0, p.size + 18);
-                        fxCtx.stroke();
-                    } else {
-                        fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
-                    }
-                    fxCtx.restore();
-                }
-            }
-            requestAnimationFrame(animateFX);
-        }
-
-        // --- Candles, Lighter & Blow Detection ---
-        const candleCoords = [
-            { x: 110, y: 74 },
-            { x: 130, y: 68 },
-            { x: 150, y: 62 },
-            { x: 170, y: 68 },
-            { x: 190, y: 74 }
-        ];
-
-        function toBengaliDigits(num) {
-            const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-            return String(num).replace(/\d/g, d => map[Number(d)]);
-        }
-
-        function setInstruction(iconText, msgText) {
-            const icon = $('cake-instruction-icon');
-            const text = $('cake-instruction-text');
-            if (icon) icon.textContent = iconText;
-            if (text) text.textContent = msgText;
-        }
-
-        function updateCandleUI() {
-            const litCount = state.candlesLit.filter(Boolean).length;
-            state.candlesLit.forEach((isLit, i) => {
-                const flame = $(`flame-${i}`);
-                const candleEl = document.querySelector(`.single-candle[data-candle-index="${i}"]`);
-                if (flame) {
-                    if (isLit) {
-                        flame.classList.remove('blown-out');
-                        flame.classList.add('lit');
-                    } else {
-                        flame.classList.remove('lit', 'wind-tilt');
-                        flame.classList.add('blown-out');
-                    }
-                }
-                if (candleEl) {
-                    candleEl.classList.toggle('blow-target', state.phase === 'blow' && isLit);
-                }
-            });
-
-            const halo = $('candle-halo');
-            if (halo) halo.style.opacity = litCount > 0 ? String(0.2 + litCount * 0.14) : '0.06';
-
-            const progressEl = $('cake-progress-text');
-            const lighter = $('lighter');
-            const micBox = $('mic-controls-box');
-
-            if (state.cakeCut) {
-                if (lighter) lighter.style.display = 'none';
-                if (micBox) { micBox.classList.add('hidden'); micBox.classList.remove('flex'); }
-                return;
-            }
-
-            if (state.phase === 'ignite') {
-                if (progressEl) progressEl.textContent = `জ্বলেছে: ${toBengaliDigits(litCount)} / ৫`;
-                if (lighter) lighter.style.display = '';
-                if (micBox) { micBox.classList.add('hidden'); micBox.classList.remove('flex'); }
-                setInstruction('🔥', 'গ্যাস লাইটারটি টেনে নিয়ে প্রতিটি মোমবাতির শিখায় ছোঁয়াও');
-            } else if (state.phase === 'blow') {
-                if (progressEl) progressEl.textContent = `জ্বলছে: ${toBengaliDigits(litCount)} / ৫`;
-                if (lighter) lighter.style.display = 'none';
-                if (micBox) { micBox.classList.remove('hidden'); micBox.classList.add('flex'); }
-                setInstruction('💨', 'মাইকে ফুঁ দাও অথবা যে মোমবাতি নেভাতে চাও তাতে চাপ দাও');
-                startBlowAnalysisLoop();
-            } else if (state.phase === 'cut') {
-                if (lighter) lighter.style.display = 'none';
-                if (micBox) { micBox.classList.add('hidden'); micBox.classList.remove('flex'); }
-                if (progressEl) progressEl.textContent = 'সব মোমবাতি নিভে গেছে ✨';
-                setInstruction('🔪', 'সব মোমবাতি নিভে গেছে! এবার ছুরি বা আঙুল দিয়ে কেক কেটে ফেলো 🔪');
-            }
-        }
-
-        function igniteCandle(index) {
-            if (index < 0 || index > 4 || state.candlesLit[index]) return;
-            state.candlesLit[index] = true;
-            playChime();
-            if (state.candlesLit.every(Boolean)) {
-                state.phase = 'blow';
-                state.blowProgress = 0;
-            }
-            updateCandleUI();
-        }
-
-        function spawnSmokeForCandle(index) {
-            const layer = $('smoke-layer');
-            const coord = candleCoords[index];
-            if (!layer || !coord) return;
-            const wisp = document.createElement('div');
-            wisp.className = 'smoke-wisp';
-            wisp.style.left = `${(coord.x / 300) * 100}%`;
-            wisp.style.top = '18px';
-            layer.appendChild(wisp);
-            setTimeout(() => wisp.remove(), 1650);
-        }
-
-        function completeAllCandlesOut() {
-            if (state.phase === 'cut' || state.cakeCut) return;
-            state.blowProgress = 0;
-            state.phase = 'cut';
-            stopBlowAnalysisLoop();
-
-            const swipeGuide = $('swipe-guide-overlay');
-            if (swipeGuide) { swipeGuide.classList.remove('hidden'); swipeGuide.classList.add('flex'); }
-
-            updateCandleUI();
-            launchCelebrationBurst();
-            playChime();
-        }
-
-        // Extinguish ONLY the tapped candle; transition to 'cut' only once all 5 are out
-        function extinguishSingleCandle(index) {
-            if (state.phase !== 'blow' || state.cakeCut) return;
-            if (index < 0 || index > 4 || !state.candlesLit[index]) return;
-
-            state.candlesLit[index] = false;
-            playPuffSound();
-            spawnSmokeForCandle(index);
-
-            if (state.candlesLit.every(v => !v)) {
-                completeAllCandlesOut();
+        function setPhase(nextPhase) {
+            phase = nextPhase;
+            if (nextPhase === 'blowing') {
+                blowPhaseStartedAt = performance.now();
+                blowFrames = 0;
+                instructionIcon.textContent = '💨';
+                instructionText.textContent = 'ফুঁ দাও অথবা প্রতিটি মোমবাতির শিখায় ট্যাপ করে নেভাও';
+                document.querySelectorAll('.single-candle').forEach(el => el.classList.add('blow-target'));
+                startMicBlowDetection();
             } else {
-                updateCandleUI();
+                stopMicBlowDetection();
+                document.querySelectorAll('.single-candle').forEach(el => el.classList.remove('blow-target'));
             }
         }
 
-        function extinguishAllCandlesByBlow() {
-            if (state.phase !== 'blow' || state.cakeCut) return;
-            candleCoords.forEach((_, idx) => {
-                if (state.candlesLit[idx]) {
-                    state.candlesLit[idx] = false;
-                    setTimeout(() => spawnSmokeForCandle(idx), idx * 85);
-                }
-            });
-            playPuffSound();
-            completeAllCandlesOut();
-        }
-
-        function stopBlowAnalysisLoop() {
-            if (state.micRaf) { cancelAnimationFrame(state.micRaf); state.micRaf = null; }
-        }
-
-        function startBlowAnalysisLoop() {
-            const label = $('mic-btn-label');
-            const meterWrap = $('mic-meter-wrap');
-            const meterBar = $('mic-meter-bar');
-            const statusMsg = $('mic-status-msg');
-
-            if (!state.micAnalyser || !state.audioCtx) {
-                if (label) label.textContent = 'মাইক চালু করো';
-                if (statusMsg) statusMsg.textContent = 'মাইক না থাকলে যে মোমবাতি নেভাতে চাও তাতে চাপ দাও।';
-                return;
-            }
-
-            stopBlowAnalysisLoop();
-            state.ambientLow = null;
-            if (label) label.textContent = 'মাইক সক্রিয় — ফুঁ দাও';
-            if (meterWrap) meterWrap.classList.remove('hidden');
-            if (statusMsg) statusMsg.textContent = 'ফুঁ দাও অথবা নির্দিষ্ট মোমবাতিতে চাপ দিয়ে নেভাও।';
-
-            const analyser = state.micAnalyser;
-            const freqData = new Uint8Array(analyser.frequencyBinCount);
-            const timeData = new Uint8Array(analyser.fftSize);
-            let calSamples = 0;
-
-            const tick = () => {
-                if (!state.micAnalyser || state.phase !== 'blow') return;
-                try {
-                    if (state.audioCtx && state.audioCtx.state === 'suspended') {
-                        state.audioCtx.resume().catch(() => {});
-                    }
-                    analyser.getByteFrequencyData(freqData);
-                    analyser.getByteTimeDomainData(timeData);
-                } catch (_) {
-                    return;
-                }
-
-                let lowSum = 0;
-                const bins = Math.min(28, freqData.length);
-                for (let i = 0; i < bins; i++) lowSum += freqData[i];
-                const lowAvg = lowSum / Math.max(1, bins);
-
-                let sumSq = 0;
-                for (let i = 0; i < timeData.length; i++) {
-                    const v = (timeData[i] - 128) / 128;
-                    sumSq += v * v;
-                }
-                const rms = Math.sqrt(sumSq / Math.max(1, timeData.length));
-
-                if (calSamples < 20) {
-                    state.ambientLow = state.ambientLow === null ? lowAvg : state.ambientLow * 0.8 + lowAvg * 0.2;
-                    calSamples++;
-                } else {
-                    state.ambientLow = Math.min(state.ambientLow, lowAvg) * 0.96 + lowAvg * 0.04;
-                }
-
-                const delta = lowAvg - (state.ambientLow || 0);
-                const combined = Math.max(delta * 1.9, rms * 145);
-                const pct = Math.min(100, Math.round((combined / 44) * 100));
-                if (meterBar) meterBar.style.width = `${pct}%`;
-
-                const isBlowing = delta > 7.5 || rms > 0.125 || lowAvg > 34;
-                for (let i = 0; i < 5; i++) {
-                    const fl = $(`flame-${i}`);
-                    if (fl && state.candlesLit[i]) {
-                        fl.classList.toggle('wind-tilt', isBlowing);
-                    }
-                }
-
-                if (isBlowing) {
-                    state.blowProgress += 0.26;
-                } else {
-                    state.blowProgress = Math.max(0, state.blowProgress - 0.02);
-                }
-
-                if (state.blowProgress >= 1) {
-                    extinguishAllCandlesByBlow();
-                    return;
-                }
-                state.micRaf = requestAnimationFrame(tick);
-            };
-            state.micRaf = requestAnimationFrame(tick);
-        }
-
-        async function requestEarlyMicPermission() {
-            const label = $('mic-btn-label');
-            const statusMsg = $('mic-status-msg');
-            try {
-                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                    state.micReady = false;
-                    return;
-                }
-                if (state.micStream && state.micAnalyser) {
-                    state.micReady = true;
-                    if (state.phase === 'blow') startBlowAnalysisLoop();
-                    return;
-                }
-                const stream = await navigator.mediaDevices.getUserMedia({
-                    audio: { noiseSuppression: false, echoCancellation: false, autoGainControl: false }
-                });
-                const ctx = ensureAudioCtx();
-                if (!ctx) return;
-                const source = ctx.createMediaStreamSource(stream);
-                const analyser = ctx.createAnalyser();
-                analyser.fftSize = 512;
-                analyser.smoothingTimeConstant = 0.45;
-                source.connect(analyser);
-
-                state.micStream = stream;
-                state.micAnalyser = analyser;
-                state.micReady = true;
-
-                if (state.phase === 'blow') {
-                    startBlowAnalysisLoop();
-                }
-            } catch (_) {
-                state.micReady = false;
-                if (label) label.textContent = 'মাইক অনুমতি দেওয়া হয়নি';
-                if (statusMsg) statusMsg.textContent = 'সমস্যা নেই, যে মোমবাতি নেভাতে চাও তাতে চাপ দাও।';
-            }
-        }
-
-        function cleanupMicStream() {
-            stopBlowAnalysisLoop();
-            if (state.micStream) {
-                state.micStream.getTracks().forEach(t => t.stop());
-                state.micStream = null;
-            }
-            state.micAnalyser = null;
-            state.micReady = false;
-        }
-
-        // --- Lighter Dragging (strictly drag-only) ---
-        function clientToCakeSVG(clientX, clientY) {
-            const svg = $('birthday-cake-svg');
-            if (!svg) return { x: 150, y: 150 };
-            const pt = svg.createSVGPoint();
-            pt.x = clientX;
-            pt.y = clientY;
-            const ctm = svg.getScreenCTM();
-            if (!ctm) return { x: 150, y: 150 };
-            const res = pt.matrixTransform(ctm.inverse());
-            return { x: res.x, y: res.y };
-        }
-
-        function initLighterDrag() {
-            const lighter = $('lighter');
-            if (!lighter) return;
-
-            const onDown = (e) => {
-                if (state.phase !== 'ignite') return;
-                e.preventDefault();
-                e.stopPropagation();
-                state.isDraggingLighter = true;
-                lighter.style.cursor = 'grabbing';
-            };
-
-            const onMove = (e) => {
-                if (!state.isDraggingLighter) return;
-                const pt = e.touches ? e.touches[0] : e;
-                const pos = clientToCakeSVG(pt.clientX, pt.clientY);
-                const x = Math.max(10, Math.min(275, pos.x - 14));
-                const y = Math.max(85, Math.min(255, pos.y + 18));
-                lighter.setAttribute('transform', `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(-12)`);
-
-                const tipX = x + 14;
-                const tipY = y - 18;
-                candleCoords.forEach((c, idx) => {
-                    const dist = Math.hypot(tipX - c.x, tipY - c.y);
-                    if (dist < 32) igniteCandle(idx);
-                });
-            };
-
-            const onUp = () => {
-                if (!state.isDraggingLighter) return;
-                state.isDraggingLighter = false;
-                lighter.style.cursor = 'grab';
-                lighter.setAttribute('transform', 'translate(18, 154) rotate(-25)');
-            };
-
-            lighter.addEventListener('mousedown', onDown);
-            lighter.addEventListener('touchstart', onDown, { passive: false });
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('touchmove', onMove, { passive: false });
-            window.addEventListener('mouseup', onUp);
-            window.addEventListener('touchend', onUp);
-        }
-
-        // --- Free-Angle Cake Cutting & Per-Candle Tap Extinguish ---
-        function performCakeCut(p1, p2) {
-            if (state.cakeCut) return;
-            state.cakeCut = true;
-            state.phase = 'done';
-
-            const dx = p2.x - p1.x;
-            const dy = p2.y - p1.y;
-            const len = Math.hypot(dx, dy) || 1;
-            const nx = -dy / len;
-            const ny = dx / len;
-
-            const midX = (p1.x + p2.x) / 2;
-            const midY = Math.max(125, Math.min(255, (p1.y + p2.y) / 2));
-            const far = 600;
-
-            const a1 = `${midX - (dx / len) * far},${midY - (dy / len) * far}`;
-            const a2 = `${midX + (dx / len) * far},${midY + (dy / len) * far}`;
-            const a3 = `${midX + (dx / len) * far + nx * far},${midY + (dy / len) * far + ny * far}`;
-            const a4 = `${midX - (dx / len) * far + nx * far},${midY - (dy / len) * far + ny * far}`;
-
-            const b3 = `${midX + (dx / len) * far - nx * far},${midY + (dy / len) * far - ny * far}`;
-            const b4 = `${midX - (dx / len) * far - nx * far},${midY - (dy / len) * far - ny * far}`;
-
-            const polyA = $('poly-piece-a');
-            const polyB = $('poly-piece-b');
-            if (polyA) polyA.setAttribute('points', `${a1} ${a2} ${a3} ${a4}`);
-            if (polyB) polyB.setAttribute('points', `${a1} ${a2} ${b3} ${b4}`);
-
-            const seam = $('cake-cut-seam');
-            const inner = $('cake-cut-inner');
-            if (seam) {
-                seam.setAttribute('x1', midX - (dx / len) * 140);
-                seam.setAttribute('y1', midY - (dy / len) * 140);
-                seam.setAttribute('x2', midX + (dx / len) * 140);
-                seam.setAttribute('y2', midY + (dy / len) * 140);
-                seam.setAttribute('opacity', '0.9');
-            }
-            if (inner) {
-                inner.setAttribute('x1', midX - (dx / len) * 140);
-                inner.setAttribute('y1', midY - (dy / len) * 140);
-                inner.setAttribute('x2', midX + (dx / len) * 140);
-                inner.setAttribute('y2', midY + (dy / len) * 140);
-                inner.setAttribute('opacity', '0.9');
-            }
-
-            const pieceA = $('cake-piece-a');
-            const pieceB = $('cake-piece-b');
-            if (pieceA) pieceA.style.transform = `translate(${(nx * 18).toFixed(1)}px, ${(ny * 18).toFixed(1)}px)`;
-            if (pieceB) pieceB.style.transform = `translate(${(-nx * 18).toFixed(1)}px, ${(-ny * 18).toFixed(1)}px)`;
-
-            const swipeGuide = $('swipe-guide-overlay');
-            if (swipeGuide) { swipeGuide.classList.add('hidden'); swipeGuide.classList.remove('flex'); }
-
-            setInstruction('✉️', 'মোমের সিল ভাঙা খামটি খুলে চিঠি পড়ো');
-
-            const cta = $('after-cut-cta');
-            if (cta) cta.classList.remove('hidden');
-
-            launchCelebrationBurst();
-            playSliceSound();
-            playChime();
-        }
-
-        function initCakeInteractions() {
-            const area = $('cake-interactive-area');
-            if (!area) return;
-
-            document.querySelectorAll('.single-candle').forEach(candleEl => {
-                candleEl.addEventListener('click', (e) => {
-                    if (state.phase !== 'blow' || state.pointerMoved) return;
+        function renderCandles() {
+            candlesContainer.innerHTML = '';
+            CANDLES.forEach((c, idx) => {
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                g.setAttribute('class', 'single-candle');
+                g.dataset.idx = idx;
+                g.innerHTML = `
+                    <rect x="${c.x - 4.5}" y="${c.y - 34}" width="9" height="34" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+                    <line x1="${c.x}" y1="${c.y - 34}" x2="${c.x}" y2="${c.y - 40}" stroke="#1e293b" stroke-width="2"/>
+                    <path class="candle-flame" data-flame="${idx}" d="M ${c.x} ${c.y - 62} C ${c.x - 10} ${c.y - 48}, ${c.x - 7} ${c.y - 38}, ${c.x} ${c.y - 38} C ${c.x + 7} ${c.y - 38}, ${c.x + 10} ${c.y - 48}, ${c.x} ${c.y - 62} Z" fill="url(#flameGlowGrad)"/>
+                `;
+                g.addEventListener('pointerdown', (e) => {
+                    if (phase !== 'blowing') return;
                     e.stopPropagation();
-                    const idx = Number(candleEl.getAttribute('data-candle-index'));
-                    extinguishSingleCandle(idx);
+                    extinguishCandle(idx);
                 });
+                candlesContainer.appendChild(g);
             });
-
-            const onDown = (e) => {
-                if (state.isDraggingLighter || state.cakeCut) return;
-                const pt = e.touches ? e.touches[0] : e;
-                state.pointerDownPos = { x: pt.clientX, y: pt.clientY };
-                state.pointerMoved = false;
-
-                if (state.phase === 'cut') {
-                    state.isDraggingCake = true;
-                    state.dragStart = clientToCakeSVG(pt.clientX, pt.clientY);
-                    state.dragCurrent = { ...state.dragStart };
-                }
-            };
-
-            const onMove = (e) => {
-                const pt = e.touches ? e.touches[0] : e;
-                if (state.pointerDownPos) {
-                    const moveDist = Math.hypot(pt.clientX - state.pointerDownPos.x, pt.clientY - state.pointerDownPos.y);
-                    if (moveDist > 10) state.pointerMoved = true;
-                }
-                if (!state.isDraggingCake) return;
-                state.dragCurrent = clientToCakeSVG(pt.clientX, pt.clientY);
-            };
-
-            const onUp = () => {
-                if (state.isDraggingCake && state.dragStart && state.dragCurrent) {
-                    const dist = Math.hypot(
-                        state.dragCurrent.x - state.dragStart.x,
-                        state.dragCurrent.y - state.dragStart.y
-                    );
-                    if (dist > 28) {
-                        performCakeCut(state.dragStart, state.dragCurrent);
-                    }
-                }
-
-                state.isDraggingCake = false;
-                state.dragStart = null;
-                state.dragCurrent = null;
-                state.pointerDownPos = null;
-                state.pointerMoved = false;
-            };
-
-            area.addEventListener('mousedown', onDown);
-            area.addEventListener('touchstart', onDown, { passive: false });
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('touchmove', onMove, { passive: false });
-            window.addEventListener('mouseup', onUp);
-            window.addEventListener('touchend', onUp);
+            updateProgress();
         }
 
-        // --- Screen Transitions & Envelope/Letter Flow ---
-        function goToStageScreen() {
-            const startEl = $('startScreen');
-            const stageEl = $('stageScreen');
-            const letterEl = $('step-letter');
-            if (startEl) startEl.classList.add('hidden');
-            if (letterEl) { letterEl.classList.add('hidden'); letterEl.classList.remove('flex'); }
-            if (stageEl) { stageEl.classList.remove('hidden'); stageEl.classList.add('flex'); }
-            ensureAudioCtx();
-            if (!state.musicPlaying) startMelody();
-            requestEarlyMicPermission();
-            updateCandleUI();
-        }
-
-        function goToLetterStage() {
-            stopBlowAnalysisLoop();
-            const stageEl = $('stageScreen');
-            const letterEl = $('step-letter');
-            const envStage = $('envelopeStage');
-            const letterSheet = $('letterSheet');
-
-            if (stageEl) { stageEl.classList.add('hidden'); stageEl.classList.remove('flex'); }
-            if (letterEl) { letterEl.classList.remove('hidden'); letterEl.classList.add('flex'); }
-
-            if (!state.envelopeOpened) {
-                if (envStage) { envStage.classList.remove('hidden'); envStage.classList.add('flex'); }
-                if (letterSheet) { letterSheet.classList.add('hidden'); letterSheet.classList.remove('flex', 'open'); }
-            } else {
-                if (envStage) envStage.classList.add('hidden');
-                if (letterSheet) { letterSheet.classList.remove('hidden'); letterSheet.classList.add('flex', 'open'); }
-            }
-        }
-
-        function stopTyping() {
-            if (state.typingTimer) {
-                clearTimeout(state.typingTimer);
-                state.typingTimer = null;
-            }
-        }
-
-        // Keep BOTH the letter container (#letterSheet) and the page viewport smoothly scrolled to the active pen nib
-        function scrollLetterAndPageToNib() {
-            const sheet = $('letterSheet');
-            const nib = $('penNib');
-            if (sheet) {
-                const targetSheetScroll = Math.max(0, sheet.scrollHeight - sheet.clientHeight);
-                if (targetSheetScroll > sheet.scrollTop + 4) {
-                    sheet.scrollTo({ top: targetSheetScroll, behavior: 'smooth' });
-                }
-            }
-            if (nib) {
-                const rect = nib.getBoundingClientRect();
-                const viewportH = window.innerHeight || document.documentElement.clientHeight;
-                if (rect.bottom > viewportH - 56) {
-                    window.scrollBy({ top: Math.min(120, rect.bottom - (viewportH - 90)), behavior: 'smooth' });
-                }
-            }
-        }
-
-        function startLetterTyping(instant = false) {
-            stopTyping();
-            const fullText = wishData.letter || defaultData.letter;
-            const typedEl = $('letter-typed-text');
-            const nib = $('penNib');
-            const sheet = $('letterSheet');
-            if (!typedEl) return;
-
-            if (instant) {
-                typedEl.textContent = fullText;
-                state.typingIndex = fullText.length;
-                if (nib) nib.classList.add('settled');
-                if (sheet) sheet.scrollTop = 0;
-                return;
-            }
-
-            typedEl.innerHTML = '';
-            state.typingIndex = 0;
-            if (nib) nib.classList.remove('settled');
-            if (sheet) sheet.scrollTop = 0;
-
-            const step = () => {
-                if (state.typingIndex >= fullText.length) {
-                    stopTyping();
-                    if (nib) nib.classList.add('settled');
-                    return;
-                }
-                const ch = fullText[state.typingIndex++];
-                const span = document.createElement('span');
-                span.className = 'ink-char';
-                span.textContent = ch;
-                typedEl.appendChild(span);
-
-                if (ch.trim()) {
-                    playPenScratchSound();
-                }
-
-                if (state.typingIndex % 5 === 0 || ch === '\n') {
-                    scrollLetterAndPageToNib();
-                }
-
-                let delay = 28;
-                if (ch === '\n') delay = 190;
-                else if ('।!?'.includes(ch)) delay = 140;
-                else if (',—'.includes(ch)) delay = 70;
-                state.typingTimer = setTimeout(step, delay);
-            };
-            state.typingTimer = setTimeout(step, 180);
-        }
-
-        function openEnvelopeAndLetter() {
-            const envBox = $('envelopeBox');
-            const envStage = $('envelopeStage');
-            const letterSheet = $('letterSheet');
-            const instr = $('envelope-instruction');
-
-            if (envBox) envBox.classList.add('envelope-opened');
-            if (instr) instr.classList.add('hidden');
-            state.envelopeOpened = true;
-            playChime();
-
-            if (envStage) envStage.classList.add('hidden');
-            if (letterSheet) {
-                letterSheet.classList.remove('hidden');
-                letterSheet.classList.add('flex', 'open');
-            }
-            startLetterTyping(false);
-        }
-
-        function resetAll() {
-            stopTyping();
-            cleanupMicStream();
-            state.phase = 'ignite';
-            state.candlesLit = [false, false, false, false, false];
-            state.blowProgress = 0;
-            state.ambientLow = null;
-            state.cakeCut = false;
-            state.envelopeOpened = false;
-
-            const pieceA = $('cake-piece-a');
-            const pieceB = $('cake-piece-b');
-            if (pieceA) pieceA.style.transform = '';
-            if (pieceB) pieceB.style.transform = '';
-            const seam = $('cake-cut-seam');
-            const inner = $('cake-cut-inner');
-            if (seam) seam.setAttribute('opacity', '0');
-            if (inner) inner.setAttribute('opacity', '0');
-            const cta = $('after-cut-cta');
-            if (cta) cta.classList.add('hidden');
-            const swipeGuide = $('swipe-guide-overlay');
-            if (swipeGuide) { swipeGuide.classList.add('hidden'); swipeGuide.classList.remove('flex'); }
-
-            const envBox = $('envelopeBox');
-            if (envBox) envBox.classList.remove('envelope-opened');
-            const instr = $('envelope-instruction');
-            if (instr) instr.classList.remove('hidden');
-            const envStage = $('envelopeStage');
-            if (envStage) { envStage.classList.remove('hidden'); envStage.classList.add('flex'); }
-            const letterSheet = $('letterSheet');
-            if (letterSheet) { letterSheet.classList.add('hidden'); letterSheet.classList.remove('flex', 'open'); letterSheet.scrollTop = 0; }
-            const typedEl = $('letter-typed-text');
-            if (typedEl) typedEl.innerHTML = '';
-
-            const stageEl = $('stageScreen');
-            const letterEl = $('step-letter');
-            const startEl = $('startScreen');
-            if (stageEl) { stageEl.classList.add('hidden'); stageEl.classList.remove('flex'); }
-            if (letterEl) { letterEl.classList.add('hidden'); letterEl.classList.remove('flex'); }
-            if (startEl) startEl.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            updateCandleUI();
-        }
-
-        // --- Customize & Export Modal ---
-        function openCustomizeModal() {
-            const modal = $('customize-modal');
-            if (!modal) return;
-            applyWishDataToDOM();
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeCustomizeModal() {
-            const modal = $('customize-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function saveCustomization() {
-            wishData.name = ($('cust-name')?.value || 'আতিক').trim() || 'আতিক';
-            wishData.greeting = ($('cust-greeting')?.value || `${wishData.name},`).trim();
-            wishData.signature = ($('cust-signature')?.value || '— তোমার প্রিয় রাসেল').trim();
-            wishData.letter = ($('cust-letter')?.value || defaultData.letter);
-            applyWishDataToDOM();
-            if (state.envelopeOpened) startLetterTyping(true);
-            closeCustomizeModal();
-        }
-
-        function downloadStandaloneHTML() {
-            try {
-                const clone = document.documentElement.cloneNode(true);
-                const bakedScript = clone.querySelector('#baked-wish-data');
-                if (bakedScript) bakedScript.textContent = JSON.stringify(wishData);
-                const htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
-                const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'happy_birthday_atik.html';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 1500);
-                const fb = $('share-feedback');
-                if (fb) {
-                    fb.textContent = '✓ happy_birthday_atik.html ডাউনলোড হয়েছে!';
-                    fb.classList.remove('hidden');
-                }
-            } catch (_) {}
-        }
-
-        function copyShareLink() {
-            try {
-                const jsonStr = JSON.stringify(wishData);
-                const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
-                const baseUrl = `${window.location.origin}${window.location.pathname}`;
-                const shareUrl = `${baseUrl}?w=${encodeURIComponent(encoded)}`;
-                const temp = document.createElement('textarea');
-                temp.value = shareUrl;
-                document.body.appendChild(temp);
-                temp.select();
-                document.execCommand('copy');
-                temp.remove();
-                const fb = $('share-feedback');
-                if (fb) {
-                    fb.textContent = '✓ শেয়ার লিংক কপি হয়েছে!';
-                    fb.classList.remove('hidden');
-                }
-            } catch (_) {}
-        }
-
-        // --- Bind Events ---
-        function bindEvents() {
-            $('btn-music')?.addEventListener('click', () => {
-                if (state.musicPlaying) stopMelody();
-                else startMelody();
-            });
-            $('btn-start-surprise')?.addEventListener('click', goToStageScreen);
-            $('gift-box-btn')?.addEventListener('click', goToStageScreen);
-
-            $('btn-enable-mic')?.addEventListener('click', () => {
-                requestEarlyMicPermission().then(() => {
-                    if (state.phase === 'blow') startBlowAnalysisLoop();
-                });
-            });
-            $('btn-to-letter')?.addEventListener('click', goToLetterStage);
-
-            $('envelopeBox')?.addEventListener('click', openEnvelopeAndLetter);
-            $('openEnvelopeBtn')?.addEventListener('click', openEnvelopeAndLetter);
-            $('btn-skip-typing')?.addEventListener('click', () => startLetterTyping(true));
-            $('btn-replay-typing')?.addEventListener('click', () => startLetterTyping(false));
-            $('btn-toggle-pen-sound')?.addEventListener('click', () => {
-                state.penSoundEnabled = !state.penSoundEnabled;
-                if (state.penSoundEnabled) ensureAudioCtx();
-                updatePenSoundUI();
-            });
-            $('btn-back-cake')?.addEventListener('click', () => {
-                const letterEl = $('step-letter');
-                const stageEl = $('stageScreen');
-                if (letterEl) { letterEl.classList.add('hidden'); letterEl.classList.remove('flex'); }
-                if (stageEl) { stageEl.classList.remove('hidden'); stageEl.classList.add('flex'); }
-            });
-            $('btn-restart-journey')?.addEventListener('click', resetAll);
-
-            $('btn-open-customize')?.addEventListener('click', openCustomizeModal);
-            $('btn-close-customize')?.addEventListener('click', closeCustomizeModal);
-            $('btn-save-customize')?.addEventListener('click', saveCustomization);
-            $('btn-download-html')?.addEventListener('click', downloadStandaloneHTML);
-            $('btn-copy-link')?.addEventListener('click', copyShareLink);
-
-            window.addEventListener('resize', resizeFxCanvas);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            loadSavedOrSharedData();
-            applyWishDataToDOM();
-            updatePenSoundUI();
-            initStars();
-            resizeFxCanvas();
-            bindEvents();
-            initLighterDrag();
-            initCakeInteractions();
-            updateCandleUI();
-            animateFX();
-        });
-    </script>
-</body>
-</html>
+        function updateProgress() {
+            const litCount = candleState.filter(s => s.lit && !s.blown).length;
+            const totalLitEver = candleState.filter(s => s.lit).length;
+            const blownCount = candleState.filter(s => s.blown).length;
+            if (phase === 'lighting') {
+                progressText.textContent = `জ্বলেছে: ${totalLitEver} / ${CANDLES.length}`;
+            } else if (phase === 'blowing') {
+                progressText.textContent =
